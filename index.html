@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition and Adaptation - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fffaf5;
+            color: #451a03;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-check {
+            background-color: #f59e0b;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #d97706;
+            transform: scale(1.05);
+        }
+
+        .cloze-input {
+            border-bottom: 2px solid #fed7aa;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            width: 120px;
+            transition: all 0.3s;
+        }
+
+        .cloze-input:focus {
+            border-color: #f59e0b;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .animal-tab {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .animal-tab:hover {
+            background-color: #fef3c7;
+        }
+
+        .active-tab {
+            background-color: #f59e0b !important;
+            color: white !important;
+        }
+
+        #drawing-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto text-center mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-amber-900 mb-4">Competition and Adaptation</h1>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-amber-500">
+                <h2 class="text-xl font-bold mb-2">Learning Objectives</h2>
+                <ul class="list-disc list-inside space-y-1 text-amber-800">
+                    <li>Describe competition within and between species.</li>
+                    <li>Explain how organisms adapt to different environments.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-orange-500">
+                <h2 class="text-xl font-bold mb-2">Key Vocabulary</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold">Interspecific</span>
+                    <span class="bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold">Intraspecific</span>
+                    <span class="bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold">Survival of the Fittest</span>
+                    <span class="bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold">Niche</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-16">
+
+        <!-- Starter Section -->
+        <section class="lesson-card p-8 bg-amber-50">
+            <h2 class="text-3xl font-bold mb-4 flex items-center gap-2">
+                🦁 Starter: The Struggle for Survival
+            </h2>
+            <p class="mb-4 text-lg">Habitats have limited resources. In your own words, list things that animals might compete for:</p>
+            <textarea id="starter-input" class="w-full p-4 rounded-xl border-2 border-amber-200 focus:border-amber-500 h-24 mb-4" placeholder="Type your ideas here..."></textarea>
+            <details class="text-amber-700 cursor-pointer">
+                <summary class="font-bold">Reveal Scientific Answer</summary>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-amber-100">
+                        <h4 class="font-bold text-orange-600">Animals compete for:</h4>
+                        <p>Food, Water, Space, and Mates.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-amber-100">
+                        <h4 class="font-bold text-green-600">Plants compete for:</h4>
+                        <p>Light, Water, and Minerals (they make their own food!).</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Types of Competition -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-center">Types of Competition</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 bg-white rounded-3xl shadow-sm border-t-8 border-blue-400">
+                    <h3 class="text-2xl font-bold mb-3 text-blue-800">Interspecific</h3>
+                    <p class="mb-4">Happens between individuals of <strong>different species</strong>.</p>
+                    <p class="text-sm italic text-gray-600">Example: Red squirrels and Grey squirrels competing for the same woodland niche.</p>
+                    <div class="mt-4 flex justify-center">
+                        <svg width="100" height="100" viewBox="0 0 100 100">
+                            <circle cx="35" cy="50" r="20" fill="#f87171" opacity="0.8" />
+                            <circle cx="65" cy="50" r="20" fill="#94a3b8" opacity="0.8" />
+                            <text x="50" y="55" text-anchor="middle" font-weight="bold" font-size="20">VS</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="p-6 bg-white rounded-3xl shadow-sm border-t-8 border-purple-400">
+                    <h3 class="text-2xl font-bold mb-3 text-purple-800">Intraspecific</h3>
+                    <p class="mb-4">Happens between individuals of the <strong>same species</strong>.</p>
+                    <p class="text-sm italic text-gray-600 font-bold">This is often more significant as they need exactly the same resources.</p>
+                    <div class="mt-4 flex justify-center">
+                        <svg width="100" height="100" viewBox="0 0 100 100">
+                            <circle cx="35" cy="50" r="20" fill="#94a3b8" opacity="0.8" />
+                            <circle cx="65" cy="50" r="20" fill="#94a3b8" opacity="0.8" />
+                            <text x="50" y="55" text-anchor="middle" font-weight="bold" font-size="20">VS</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adaptation Gallery -->
+        <section class="lesson-card p-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">Survival Adaptations</h2>
+            <p class="text-center mb-8">Click a species to explore its physical and behavioral adaptations.</p>
+            
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="tabs-container">
+                <button onclick="showAnimal('hare')" id="tab-hare" class="animal-tab active-tab px-4 py-2 rounded-full border border-amber-200 font-bold">Arctic Hare</button>
+                <button onclick="showAnimal('camel')" id="tab-camel" class="animal-tab px-4 py-2 rounded-full border border-amber-200 font-bold">Camel</button>
+                <button onclick="showAnimal('cheetah')" id="tab-cheetah" class="animal-tab px-4 py-2 rounded-full border border-amber-200 font-bold">Cheetah</button>
+                <button onclick="showAnimal('cactus')" id="tab-cactus" class="animal-tab px-4 py-2 rounded-full border border-amber-200 font-bold">Cactus</button>
+                <button onclick="showAnimal('flytrap')" id="tab-flytrap" class="animal-tab px-4 py-2 rounded-full border border-amber-200 font-bold">Venus Flytrap</button>
+            </div>
+
+            <div id="animal-content" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Content injected by JS -->
+            </div>
+        </section>
+
+        <!-- Creative Task: Designing Organism -->
+        <section class="lesson-card p-8 border-2 border-orange-100">
+            <h2 class="text-3xl font-bold mb-6 text-amber-900">Workshop: Design Your Own Organism</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Inputs -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div>
+                        <label class="block font-bold text-amber-800 mb-1 text-sm">Environment:</label>
+                        <select class="w-full p-2 border border-amber-200 rounded-lg text-sm">
+                            <option>Deep Ocean Trench</option>
+                            <option>Volcanic Crater</option>
+                            <option>Frozen Tundra</option>
+                            <option>Urban Jungle</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-800 mb-1 text-sm">Role:</label>
+                        <select class="w-full p-2 border border-amber-200 rounded-lg text-sm">
+                            <option>Top Predator</option>
+                            <option>Stealthy Prey</option>
+                            <option>Decomposer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-amber-800 mb-1 text-sm">Key Adaptations:</label>
+                        <textarea class="w-full p-2 border border-amber-200 rounded-lg h-20 text-sm" placeholder="Describe fur, eyes, limbs..."></textarea>
+                    </div>
+                    <div class="pt-2 border-t border-amber-100">
+                        <label class="block font-bold text-amber-800 mb-2 text-sm">Drawing Tools:</label>
+                        <div class="flex gap-2 mb-3">
+                            <button onclick="setBrushColor('#451a03')" class="w-8 h-8 rounded-full border border-gray-300" style="background-color: #451a03;"></button>
+                            <button onclick="setBrushColor('#ef4444')" class="w-8 h-8 rounded-full border border-gray-300" style="background-color: #ef4444;"></button>
+                            <button onclick="setBrushColor('#3b82f6')" class="w-8 h-8 rounded-full border border-gray-300" style="background-color: #3b82f6;"></button>
+                            <button onclick="setBrushColor('#22c55e')" class="w-8 h-8 rounded-full border border-gray-300" style="background-color: #22c55e;"></button>
+                            <input type="color" id="colorPicker" oninput="setBrushColor(this.value)" class="w-8 h-8 rounded border-none p-0 cursor-pointer">
+                        </div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-xs font-bold text-amber-800">Size:</span>
+                            <input type="range" min="1" max="20" value="5" id="brushSize" oninput="setBrushSize(this.value)" class="flex-1 accent-amber-500">
+                        </div>
+                        <button onclick="clearCanvas()" class="w-full py-2 bg-amber-100 text-amber-800 rounded-lg font-bold text-sm hover:bg-amber-200 transition">Clear Workspace</button>
+                    </div>
+                </div>
+                
+                <!-- Drawing Canvas -->
+                <div class="lg:col-span-2 relative group">
+                    <div class="bg-white border-4 border-dashed border-amber-200 rounded-3xl overflow-hidden shadow-inner flex items-center justify-center min-h-[400px]">
+                        <canvas id="drawing-canvas" class="w-full h-full bg-white"></canvas>
+                        <div id="canvas-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-amber-200 pointer-events-none transition-opacity duration-300">
+                            <span class="text-6xl mb-2">🎨</span>
+                            <p class="font-bold">Draw your organism here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predator-Prey Graph -->
+        <section class="lesson-card p-8">
+            <h2 class="text-3xl font-bold mb-6">Predator-Prey Relationship</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-4 rounded-xl border">
+                    <h4 class="text-center font-bold mb-2">Jackrabbit vs Coyote Populations</h4>
+                    <svg viewBox="0 0 400 250" class="w-full">
+                        <!-- Grid Lines -->
+                        <path d="M40 200 L380 200 M40 160 L380 160 M40 120 L380 120 M40 80 L380 80 M40 40 L380 40" stroke="#f1f5f9" stroke-width="1"/>
+                        <line x1="40" y1="200" x2="40" y2="20" stroke="#475569" stroke-width="2"/>
+                        <line x1="40" y1="200" x2="380" y2="200" stroke="#475569" stroke-width="2"/>
+                        
+                        <!-- Jackrabbit Line (Blue) -->
+                        <path d="M40 100 Q80 40 120 100 Q160 160 200 100 Q240 40 280 100 Q320 160 360 100" fill="none" stroke="#3b82f6" stroke-width="3" />
+                        <!-- Coyote Line (Red) - Lagged -->
+                        <path d="M60 180 Q100 120 140 180 Q180 240 220 180 Q260 120 300 180 Q340 240 380 180" fill="none" stroke="#ef4444" stroke-width="3" />
+                        
+                        <!-- Labels -->
+                        <text x="350" y="90" font-size="10" fill="#3b82f6" font-weight="bold">Prey</text>
+                        <text x="350" y="170" font-size="10" fill="#ef4444" font-weight="bold">Predator</text>
+                        <text x="10" y="110" transform="rotate(-90 10 110)" font-size="10">Population size</text>
+                        <text x="210" y="230" text-anchor="middle" font-size="10">Time (Years)</text>
+                    </svg>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="font-bold text-xl">Analysis Questions:</h3>
+                    <div class="p-4 bg-orange-50 rounded-xl border border-orange-100">
+                        <p class="font-bold mb-2">1. Why does the prey population increase before the predator?</p>
+                        <select id="graph-q1" class="w-full p-2 border rounded-lg text-sm mb-4">
+                            <option value="">Select answer...</option>
+                            <option value="wrong">Predators are faster</option>
+                            <option value="right">It takes time for predators to reproduce after having more food</option>
+                            <option value="wrong">Prey like to be eaten</option>
+                        </select>
+                        <p class="font-bold mb-2">2. What is interdependence?</p>
+                        <textarea id="graph-q2" class="w-full p-2 border rounded-lg text-sm h-20" placeholder="Explain how their numbers affect each other..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary -->
+        <section class="lesson-card p-8 bg-amber-900 text-white">
+            <h2 class="text-3xl font-bold mb-6 text-amber-300 text-center">Plenary: Summary Check</h2>
+            <div id="plenary-box" class="leading-loose space-y-6 text-lg">
+                <p>
+                    In an ecosystem organisms <input type="text" data-ans="compete" class="cloze-input"> over limited resources. When organisms of the same species struggle it is <input type="text" data-ans="intraspecific" class="cloze-input"> competition, but between different species it is <input type="text" data-ans="interspecific" class="cloze-input"> competition. Organisms that eat others are <input type="text" data-ans="predators" class="cloze-input"> and those eaten are the <input type="text" data-ans="preys" class="cloze-input">. Both have <input type="text" data-ans="adaptations" class="cloze-input"> that help them survive. 
+                </p>
+                <p>
+                    Predators and preys are <input type="text" data-ans="interdependent" class="cloze-input"> hence the change in numbers of one affects the other. As preys increase, predators also <input type="text" data-ans="increase" class="cloze-input"> as there is <input type="text" data-ans="more" class="cloze-input"> food. It takes a while for predator numbers to catch up because they need time to <input type="text" data-ans="reproduce" class="cloze-input">.
+                </p>
+            </div>
+            <div class="mt-8 text-center flex flex-col items-center">
+                <p class="text-xs text-amber-400 mb-4 font-bold uppercase tracking-widest">Keywords: compete | predators | preys | interspecific | intraspecific | adaptations | interdependent | increase | more | reproduce</p>
+                <button onclick="checkPlenary()" class="btn-check bg-amber-500 hover:bg-amber-400 border-none shadow-lg px-12">Submit Final Assessment</button>
+                <div id="plenary-score" class="mt-6 text-2xl font-bold h-8"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto mt-16 py-8 text-center text-amber-700 border-t border-amber-200">
+        <p>© 2026 Biology Interactive Series - Adaptation Module</p>
+    </footer>
+
+    <script>
+        const animalData = {
+            hare: {
+                title: "Arctic Hare",
+                description: "Lives in the freezing tundra. Every feature is tuned for protection and warmth.",
+                items: [
+                    "White fur for camouflage against snow.",
+                    "Wide ears to detect predators early.",
+                    "Eyes on the side for 360-degree view.",
+                    "Long muscular legs for high-speed flight."
+                ],
+                svg: `<svg viewBox="0 0 200 150" width="100%">
+                    <path d="M140 120 Q120 120 110 110 L60 110 Q40 110 40 90 Q40 70 60 70 L110 70 Q130 70 140 90 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                    <path d="M45 75 Q35 40 45 30 Q55 40 45 75" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                    <path d="M55 75 Q65 40 55 30 Q45 40 55 75" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                    <circle cx="50" cy="85" r="3" fill="black"/>
+                    <path d="M120 120 L130 140 M140 120 L150 140" stroke="#cbd5e1" stroke-width="4"/>
+                </svg>`
+            },
+            camel: {
+                title: "Camel",
+                description: "The 'Ship of the Desert'. Adapted to survive extreme heat and drought.",
+                items: [
+                    "Large hump stores fat for energy.",
+                    "Wide feet to avoid sinking in sand.",
+                    "Long eyelashes protect eyes from sandstorms.",
+                    "Sandy color for desert camouflage."
+                ],
+                svg: `<svg viewBox="0 0 200 150" width="100%">
+                    <path d="M30 100 Q30 65 70 65 Q90 40 110 65 Q150 65 150 100 Z" fill="#d97706" opacity="0.7"/>
+                    <path d="M150 80 Q175 80 185 60 Q190 45 175 35 Q165 35 165 45 L150 60" fill="#d97706" opacity="0.7"/>
+                    <path d="M75 65 Q95 30 115 65" fill="#b45309" opacity="0.8"/>
+                    <circle cx="178" cy="48" r="2.5" fill="black"/>
+                    <path d="M50 100 L50 135 Q50 142 60 142 M130 100 L130 135 Q130 142 140 142" stroke="#d97706" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M30 100 Q15 105 15 125" stroke="#b45309" stroke-width="2" fill="none"/>
+                </svg>`
+            },
+            cheetah: {
+                title: "Cheetah",
+                description: "Built for pure speed. The ultimate mammalian sprinter.",
+                items: [
+                    "Slight frame and long legs for agility.",
+                    "Spots break up outline in the grass.",
+                    "Long tail acts as a rudder for balance during high-speed turns."
+                ],
+                svg: `<svg viewBox="0 0 200 150" width="100%">
+                    <path d="M25 85 Q60 55 100 55 Q140 55 170 80" stroke="#d97706" stroke-width="2" fill="none"/>
+                    <path d="M25 85 Q60 65 100 65 Q140 65 170 80 L170 95 Q100 105 25 95 Z" fill="#fbbf24" opacity="0.8"/>
+                    <circle cx="175" cy="75" r="10" fill="#fbbf24"/>
+                    <path d="M178 75 Q180 85 175 85" stroke="black" stroke-width="1" fill="none"/>
+                    <circle cx="180" cy="73" r="2" fill="black"/>
+                    <path d="M45 95 L35 130 M65 95 L75 130 M135 95 L125 130 M155 95 L165 130" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M25 85 Q-5 70 5 40" stroke="#d97706" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <g fill="black" opacity="0.9">
+                        <circle cx="60" cy="75" r="1.5"/><circle cx="85" cy="70" r="1.2"/>
+                        <circle cx="110" cy="75" r="1.8"/><circle cx="140" cy="72" r="1.5"/>
+                        <circle cx="50" cy="85" r="1.2"/><circle cx="95" cy="88" r="1.5"/>
+                        <circle cx="130" cy="85" r="1.3"/><circle cx="160" cy="88" r="1.4"/>
+                    </g>
+                </svg>`
+            },
+            cactus: {
+                title: "Cactus",
+                description: "Desert survivor. Adapted to conserve every drop of water.",
+                items: [
+                    "Large succulent stems store water.",
+                    "Spikes protect from predators and reduce water loss.",
+                    "Deep roots to tap into underground water."
+                ],
+                svg: `<svg viewBox="0 0 200 150" width="100%">
+                    <path d="M90 140 L110 140 L110 40 Q100 20 90 40 Z" fill="#166534"/>
+                    <path d="M110 80 L130 80 Q140 70 130 60" fill="#166534" stroke="none"/>
+                    <path d="M90 90 L70 90 Q60 80 70 70" fill="#166534" stroke="none"/>
+                    <line x1="100" y1="50" x2="105" y2="45" stroke="white" stroke-width="1"/>
+                    <line x1="100" y1="80" x2="95" y2="75" stroke="white" stroke-width="1"/>
+                </svg>`
+            },
+            flytrap: {
+                title: "Venus Flytrap",
+                description: "Carnivorous plant. Adapted to low-nutrient soils by catching prey.",
+                items: [
+                    "Sweet nectar attracts insects.",
+                    "Sensitive hairs trigger the trap.",
+                    "Digests insects for vital nutrients."
+                ],
+                svg: `<svg viewBox="0 0 200 150" width="100%">
+                    <path d="M100 140 L100 100" stroke="#166534" stroke-width="4"/>
+                    <ellipse cx="80" cy="90" rx="20" ry="15" fill="#ef4444" stroke="#166534" stroke-width="2"/>
+                    <ellipse cx="120" cy="90" rx="20" ry="15" fill="#ef4444" stroke="#166534" stroke-width="2"/>
+                    <path d="M60 80 L70 70 M130 70 L140 80" stroke="#166534" stroke-width="2"/>
+                </svg>`
+            }
+        };
+
+        // Drawing Logic
+        let canvas, ctx;
+        let isDrawing = false;
+        let brushColor = '#451a03';
+        let brushSize = 5;
+
+        function initCanvas() {
+            canvas = document.getElementById('drawing-canvas');
+            ctx = canvas.getContext('2d');
+            
+            // Adjust canvas resolution
+            const resize = () => {
+                const rect = canvas.parentNode.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+            };
+            
+            window.addEventListener('resize', resize);
+            resize();
+
+            const startDrawing = (e) => {
+                isDrawing = true;
+                document.getElementById('canvas-placeholder').style.opacity = '0';
+                draw(e);
+            };
+
+            const stopDrawing = () => {
+                isDrawing = false;
+                ctx.beginPath();
+            };
+
+            const draw = (e) => {
+                if (!isDrawing) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+                const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+
+                ctx.lineWidth = brushSize;
+                ctx.strokeStyle = brushColor;
+
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            };
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', stopDrawing);
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startDrawing(e);
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                draw(e);
+            });
+            window.addEventListener('touchend', stopDrawing);
+        }
+
+        function setBrushColor(color) {
+            brushColor = color;
+            document.getElementById('colorPicker').value = color;
+        }
+
+        function setBrushSize(size) {
+            brushSize = size;
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('canvas-placeholder').style.opacity = '1';
+        }
+
+        function showAnimal(id) {
+            const data = animalData[id];
+            const content = document.getElementById('animal-content');
+            
+            document.querySelectorAll('.animal-tab').forEach(t => t.classList.remove('active-tab'));
+            document.getElementById('tab-' + id).classList.add('active-tab');
+
+            content.innerHTML = `
+                <div class="flex justify-center bg-orange-50 p-8 rounded-3xl">
+                    ${data.svg}
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold mb-4 text-amber-900">${data.title}</h3>
+                    <p class="mb-6 text-gray-700">${data.description}</p>
+                    <ul class="space-y-3">
+                        ${data.items.map(item => `
+                            <li class="flex items-start gap-2">
+                                <span class="text-orange-500 font-bold">✓</span>
+                                <span>${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        function checkPlenary() {
+            const inputs = document.querySelectorAll('.cloze-input');
+            let score = 0;
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                const ans = input.dataset.ans.toLowerCase();
+                if (val === ans) {
+                    input.style.color = "#4ade80";
+                    score++;
+                } else {
+                    input.style.color = "#f87171";
+                }
+            });
+            const feedback = document.getElementById('plenary-score');
+            feedback.innerText = `Score: ${score} / ${inputs.length}`;
+            if (score === inputs.length) {
+                feedback.classList.add('text-green-400');
+            } else {
+                feedback.classList.remove('text-green-400');
+            }
+        }
+
+        window.onload = () => {
+            showAnimal('hare');
+            initCanvas();
+        };
+    </script>
+</body>
+</html>
